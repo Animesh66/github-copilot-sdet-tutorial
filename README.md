@@ -2,7 +2,7 @@
 
 Code for the YouTube series **GitHub Copilot for SDET** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first prompt to a team of AI test agents, with Playwright, TypeScript and a real demo shop.
 
-This is the branch of **lecture 18: Copilot hooks: guardrails that stop your AI agent before it breaks things**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 19: End-to-end AI agent project: from user story to green Playwright tests**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 18: Copilot hooks: guardrails that stop your AI 
 ```bash
 git clone https://github.com/Animesh66/github-copilot-sdet-tutorial.git
 cd github-copilot-sdet-tutorial
-git checkout lecture-18-hooks
+git checkout lecture-19-end-to-end
 npm install
 npx playwright install chromium
 ```
@@ -40,6 +40,7 @@ npx playwright test --ui # Playwright UI mode
 | `.mcp.json` | Playwright MCP, the browser for Copilot | 15 |
 | `.github/agents/` | Custom agents: planner, generator, healer, reviewer, lead | 16 |
 | `.github/hooks/` | Guardrails which stop dangerous actions | 18 |
+| `docs/stories/`, `specs/` | User stories and test plans | 19 |
 
 AI answers are different every time, so your Copilot can write other code than you see in the video. Read every change before you keep it.
 
