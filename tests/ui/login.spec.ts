@@ -1,16 +1,26 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/test';
 
-test('the login page opens', async ({ page }) => {
-  await page.goto('/login');
+test.describe('US-01 Login', () => {
+  test('a customer signs in with a correct password', async ({ page, loginPage, customer }) => {
+    await loginPage.open();
+    await loginPage.login(customer.email, customer.password);
 
-  await expect(page.getByRole('heading', { name: 'Welcome Back' })).toBeVisible();
-});
+    await expect(page).toHaveURL('/');
+    await expect(page.getByRole('banner')).toContainText(customer.name);
+  });
 
-test('an unknown email shows an error', async ({ page }) => {
-  await page.goto('/login');
-  await page.getByPlaceholder('you@example.com').fill('nobody@example.com');
-  await page.getByPlaceholder('Enter your password').fill('Welcome@123');
-  await page.getByRole('button', { name: 'Sign In' }).click();
+  test('a wrong password shows an error', async ({ page, loginPage, customer }) => {
+    await loginPage.open();
+    await loginPage.login(customer.email, 'WrongPassword1');
 
-  await expect(page.getByText('Invalid credentials')).toBeVisible();
+    await expect(page.getByText('Invalid credentials')).toBeVisible();
+    await expect(page).toHaveURL('/login');
+  });
+
+  test('an unknown email shows the same error', async ({ page, loginPage }) => {
+    await loginPage.open();
+    await loginPage.login('nobody@example.com', 'Welcome@123');
+
+    await expect(page.getByText('Invalid credentials')).toBeVisible();
+  });
 });

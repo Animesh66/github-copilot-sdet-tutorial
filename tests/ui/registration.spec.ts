@@ -1,33 +1,26 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/test';
 import { newCustomer } from '../../test-data/customer';
 
-test('a new customer creates an account', async ({ page }) => {
-  const customer = newCustomer();
+test.describe('US-02 Registration', () => {
+  test('a new customer creates an account', async ({ page, registerPage }) => {
+    await registerPage.open();
+    await registerPage.register(newCustomer());
 
-  await page.goto('/register');
-  await page.getByPlaceholder('John Doe').fill(customer.name);
-  await page.getByPlaceholder('you@example.com').fill(customer.email);
-  await page.getByLabel(customer.gender, { exact: true }).check();
-  await page.locator('input[type="date"]').fill(customer.dateOfBirth);
-  await page.getByPlaceholder('Create a strong password').fill(customer.password);
-  await page.getByPlaceholder('Re-enter your password').fill(customer.password);
-  await page.getByRole('button', { name: 'Create Account' }).click();
+    await expect(page.getByText('Account created!')).toBeVisible();
+    await expect(page).toHaveURL('/login');
+  });
 
-  await expect(page.getByText('Account created!')).toBeVisible();
-  await expect(page).toHaveURL('/login');
-});
+  test('two different passwords are refused', async ({ page, registerPage }) => {
+    await registerPage.open();
+    await registerPage.register(newCustomer(), 'Different@123');
 
-test('two different passwords are refused', async ({ page }) => {
-  const customer = newCustomer();
+    await expect(page.getByText('Passwords do not match')).toBeVisible();
+  });
 
-  await page.goto('/register');
-  await page.getByPlaceholder('John Doe').fill(customer.name);
-  await page.getByPlaceholder('you@example.com').fill(customer.email);
-  await page.getByLabel(customer.gender, { exact: true }).check();
-  await page.locator('input[type="date"]').fill(customer.dateOfBirth);
-  await page.getByPlaceholder('Create a strong password').fill(customer.password);
-  await page.getByPlaceholder('Re-enter your password').fill('Different@123');
-  await page.getByRole('button', { name: 'Create Account' }).click();
+  test('an email can be used only once', async ({ page, registerPage, customer }) => {
+    await registerPage.open();
+    await registerPage.register(newCustomer({ email: customer.email }));
 
-  await expect(page.getByText('Passwords do not match')).toBeVisible();
+    await expect(page.getByText('User already exists')).toBeVisible();
+  });
 });

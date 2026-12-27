@@ -4,7 +4,8 @@ This project tests a web shop with Playwright and TypeScript.
 
 - The shop runs on http://localhost:5173, its API on http://localhost:3000/api.
 - UI tests are in `tests/ui`, API tests are in `tests/api`.
-- Test data is in `test-data`, user stories are in `docs/stories`.
+- Page objects are in `pages`, fixtures in `fixtures/test.ts`, test data in `test-data`.
+- User stories are in `docs/stories`.
 
 ## Rules for every change
 
