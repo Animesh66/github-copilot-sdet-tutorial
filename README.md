@@ -2,7 +2,7 @@
 
 Code for the YouTube series **GitHub Copilot for SDET** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first prompt to a team of AI test agents, with Playwright, TypeScript and a real demo shop.
 
-This is the branch of **lecture 8: Copilot custom instructions: teach your AI the rules of your test project**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 9: Copilot instructions for UI tests, API tests and page objects (applyTo)**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 8: Copilot custom instructions: teach your AI th
 ```bash
 git clone https://github.com/Animesh66/github-copilot-sdet-tutorial.git
 cd github-copilot-sdet-tutorial
-git checkout lecture-08-custom-instructions
+git checkout lecture-09-path-instructions
 npm install
 npx playwright install chromium
 ```
@@ -34,6 +34,7 @@ npx playwright test --ui # Playwright UI mode
 | File or folder | What it does | Lecture |
 | --- | --- | --- |
 | `.github/copilot-instructions.md` | Rules for the complete project | 8 |
+| `.github/instructions/` | Rules for UI tests, API tests and page objects | 9 |
 
 AI answers are different every time, so your Copilot can write other code than you see in the video. Read every change before you keep it.
 
