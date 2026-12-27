@@ -2,7 +2,7 @@
 
 Code for the YouTube series **GitHub Copilot for SDET** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first prompt to a team of AI test agents, with Playwright, TypeScript and a real demo shop.
 
-This is the branch of **lecture 14: Fix flaky Playwright tests with GitHub Copilot: find the real cause**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+This is the branch of **lecture 15: Playwright MCP with GitHub Copilot: give your AI agent a real browser**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 14: Fix flaky Playwright tests with GitHub Copil
 ```bash
 git clone https://github.com/Animesh66/github-copilot-sdet-tutorial.git
 cd github-copilot-sdet-tutorial
-git checkout lecture-14-debugging
+git checkout lecture-15-mcp
 npm install
 npx playwright install chromium
 ```
@@ -37,6 +37,7 @@ npx playwright test --ui # Playwright UI mode
 | `.github/instructions/` | Rules for UI tests, API tests and page objects | 9 |
 | `.github/prompts/` | A prompt file, the older way to save a prompt | 10 |
 | `.github/skills/` | Skills: how a job is done, step by step | 11 |
+| `.mcp.json` | Playwright MCP, the browser for Copilot | 15 |
 
 AI answers are different every time, so your Copilot can write other code than you see in the video. Read every change before you keep it.
 
