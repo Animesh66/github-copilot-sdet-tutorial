@@ -2,7 +2,7 @@
 
 Code for the YouTube series **GitHub Copilot for SDET** on [Learn with Animesh](https://www.youtube.com/@learn_with_animesh): 20 lectures, from your first prompt to a team of AI test agents, with Playwright, TypeScript and a real demo shop.
 
-This is the branch of **lecture 19: End-to-end AI agent project: from user story to green Playwright tests**. It has the project exactly as it is at the end of that lecture. The finished project is in the `main` branch.
+The `main` branch has the finished project from the last lecture. Every lecture also has its own branch, with the project exactly as it is at the end of that lecture.
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This is the branch of **lecture 19: End-to-end AI agent project: from user story
 ```bash
 git clone https://github.com/Animesh66/github-copilot-sdet-tutorial.git
 cd github-copilot-sdet-tutorial
-git checkout lecture-19-end-to-end
+git checkout lecture-05-prompts
 npm install
 npx playwright install chromium
 ```
