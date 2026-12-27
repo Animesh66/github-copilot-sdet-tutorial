@@ -17,3 +17,12 @@ test.describe('GET /products', () => {
     }
   });
 });
+
+test.describe('GET /products/:id', () => {
+  test('an unknown product is not found', async ({ request }) => {
+    const response = await request.get('products/000000000000000000000000');
+
+    expect(response.status()).toBe(404);
+    expect(await response.json()).toEqual({ message: 'Product not found' });
+  });
+});
